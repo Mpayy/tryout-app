@@ -24,28 +24,9 @@ services:
       - ./bootstrap/cache:/var/www/html/bootstrap/cache
 
     environment:
-
-      APP_ENV: local
       APP_DEBUG: "true"
       APP_KEY: "${APP_KEY}"
 
-      DB_CONNECTION: mysql
-      DB_HOST: mysql
-      DB_PORT: "3306"
-      DB_DATABASE: tryout_app
-      DB_USERNAME: tryout_user
-      DB_PASSWORD: tryout_password
-
-      REDIS_HOST: redis
-      REDIS_PORT: "6379"
-      REDIS_CLIENT: predis
-      REDIS_CLUSTER: predis
-
-      SESSION_DRIVER: redis
-      SESSION_CONNECTION: session
-      SESSION_LIFETIME: "150"
-
-      CACHE_STORE: redis
 
     depends_on:
       mysql:

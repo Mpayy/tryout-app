@@ -29,7 +29,7 @@ class ExamFlowTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         $this->seed(RolePermissionSeeder::class);
 
         // 1. Setup Guru
@@ -39,13 +39,13 @@ class ExamFlowTest extends TestCase
         // 2. Setup Siswa & Kelas
         $this->siswa = User::factory()->create();
         $this->siswa->assignRole('siswa');
-        
+
         $kelas = Kelas::create(['nama' => '12 IPA 1', 'kode' => '12-IPA-1']);
         ProfileSiswa::create(['user_id' => $this->siswa->id, 'kelas_id' => $kelas->id, 'nis' => '12345']);
 
         // 3. Setup Mata Pelajaran & Paket Ujian
         $mapel = MataPelajaran::create(['nama' => 'Matematika', 'kode' => 'MTK']);
-        
+
         $this->paket = PaketUjian::create([
             'guru_id' => $this->guru->id,
             'mata_pelajaran_id' => $mapel->id,
@@ -55,7 +55,7 @@ class ExamFlowTest extends TestCase
             'tanggal_selesai' => now()->addDay(),
             'status' => 'aktif'
         ]);
-        
+
         // Assign paket to kelas
         $this->paket->kelas()->attach($kelas->id);
 
@@ -88,7 +88,7 @@ class ExamFlowTest extends TestCase
         $response = $this->actingAs($this->siswa)->post(route('siswa.ujian.mulai', $this->paket->id));
 
         $sesi = SesiUjian::where('siswa_id', $this->siswa->id)->first();
-        
+
         $response->assertRedirect(route('siswa.ujian.show', $sesi->token));
 
         $this->assertNotNull($sesi);
@@ -114,7 +114,7 @@ class ExamFlowTest extends TestCase
             'soal_id' => $this->soal->id,
             'pilihan_jawaban_id' => $this->pilihanBenar->id
         ]);
-        
+
         $response1->assertStatus(200);
         $this->assertDatabaseHas('jawaban_siswa', [
             'sesi_ujian_id' => $sesi->id,
