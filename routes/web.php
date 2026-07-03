@@ -64,7 +64,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     // ── Tambah Siswa Ke Kelas ───────────────────────────────────
     Route::get('kelas/{kelas}/anggota', [KelasController::class, 'anggota'])->name('kelas.anggota');
     Route::post('kelas/{kelas}/tambah-siswa', [KelasController::class, 'tambahSiswa'])->name('kelas.tambah-siswa');
-    Route::delete('kelas/{kelas}/hapus-siswa/{profile_siswa}', [KelasController::class, 'hapusSiswa'])->name('kelas.hapus-siswa');
+    Route::delete('kelas/{kelas}/hapus-siswa/{profileSiswa}', [KelasController::class, 'hapusSiswa'])->name('kelas.hapus-siswa');
 
     // ── Siswa ───────────────────────────────────
     Route::get('siswa', [SiswaController::class, 'index'])->name('siswa.index');

@@ -1,0 +1,60 @@
+# .dockerignore
+# File ini memberitahu Docker: JANGAN copy file/folder ini ke dalam image
+# Seperti .gitignore tapi untuk Docker build context
+#
+# Kenapa penting?
+# → Semakin kecil build context → semakin cepat build
+# → Hindari copy file sensitif atau tidak perlu ke image
+
+# Dependency yang sudah terinstall — akan diinstall ulang di container
+node_modules/
+vendor/
+
+# File environment — JANGAN PERNAH masuk ke image
+.env
+.env.*
+!.env.example
+# Kenapa .env.example dikecualikan?
+# → .env.example boleh masuk karena isinya bukan nilai asli
+
+# Git history — tidak dibutuhkan di production
+.git/
+.gitignore
+
+# File Docker itu sendiri — tidak perlu ada di dalam image
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
+
+# File build hasil Vite — akan di-generate saat build
+public/build/
+public/hot
+
+# Storage dan cache — akan di-mount via volume
+# Hanya ignore isi foldernya, bukan foldernya sendiri
+# (supaya struktur direktori tetap ada di image)
+storage/app/
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/views/
+storage/logs/
+bootstrap/cache/
+
+# File development
+.phpunit.result.cache
+phpunit.xml
+*.test
+tests/
+
+# File IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
