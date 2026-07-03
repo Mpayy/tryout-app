@@ -23,6 +23,10 @@ class UjianController extends Controller
         $kelasId = $user->profileSiswa?->kelas_id;
         $siswaId = $user->id;
 
+        if (!$kelasId) {
+            return redirect()->route('siswa.dashboard')->with('error', 'Kamu belum terdaftar di kelas mana pun. Silakan hubungi admin untuk mengisi kelasmu.');
+        }
+
         $tanggalAwal = Carbon::today()->toDateString();
         $paketUjian = Cache::remember(
             CacheKey::ujianTersediaKelas($kelasId, $tanggalAwal),

@@ -124,7 +124,7 @@
                             </div>
                             <div class="shrink-0">
                                 <form
-                                    action="{{ route('admin.kelas.hapus-siswa', [$kelas->id, $anggota->profileSiswa->id]) }}"
+                                    action="{{ route('admin.kelas.hapus-siswa', [$kelas, $anggota->profileSiswa]) }}"
                                     method="POST" class="form-delete">
                                     @csrf
                                     @method('DELETE')
