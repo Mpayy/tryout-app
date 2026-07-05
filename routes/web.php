@@ -1,10 +1,5 @@
 <?php
 
-// routes/web.php
-// FIX #6: Tambah prefix('admin') untuk semua route admin agar URL konsisten
-//         /admin/dashboard, /admin/users, /admin/mapels
-//         (sebelumnya: /dashboard, /users, /mapels — tidak konsisten)
-
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminDashboardController;
@@ -15,10 +10,13 @@ use App\Http\Controllers\Admin\SiswaController;
 use App\Http\Controllers\Guru\GuruDashboardController;
 use App\Http\Controllers\Guru\PaketUjianController;
 use App\Http\Controllers\Guru\SoalController;
-use App\Http\Controllers\Guru\RekapController as GuruRekapController;
 use App\Http\Controllers\Siswa\SiswaDashboardController;
 use App\Http\Controllers\Siswa\UjianController;
+use App\Http\Controllers\Guru\RekapController as GuruRekapController;
 use App\Http\Controllers\Admin\RekapController as AdminRekapController;
+use App\Http\Controllers\Admin\ExportController as AdminExportController;
+use App\Http\Controllers\Guru\ExportController as GuruExportController;
+
 
 // ── Halaman welcome ──────────────────────────────────────────
 Route::get('/', function () {
@@ -36,7 +34,6 @@ require __DIR__ . '/auth.php';
 
 // ════════════════════════════════════════════════════════
 // ADMIN ROUTES
-// FIX #6: Tambah prefix('admin') agar URL menjadi /admin/...
 // ════════════════════════════════════════════════════════
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
 
@@ -76,13 +73,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('rekap', [AdminRekapController::class, 'index'])->name('rekap.index');
     Route::get('rekap/{paket}', [AdminRekapController::class, 'show'])->name('rekap.show');
 
-    // ── Monitoring & Rekap (aktifkan saat controller sudah dibuat) ──
-    // Route::get('monitoring', [MonitoringController::class, 'index'])->name('monitoring');
-    // Route::get('rekap/{paket}', [RekapController::class, 'show'])->name('rekap.show');
+    // ── Monitoring──
+    Route::get('/monitoring-data', [AdminDashboardController::class, 'monitoringData'])->name('monitoring.data');
 
     // ── Export ──────────────────────────────────────────
-    // Route::get('export/excel/{paket}', [ExportController::class, 'excel'])->name('export.excel');
-    // Route::get('export/pdf/{paket}', [ExportController::class, 'pdf'])->name('export.pdf');
+    Route::get('export/excel/{paket}', [AdminExportController::class, 'excel'])->name('export.excel');
+    Route::get('export/pdf/{paket}',   [AdminExportController::class, 'pdf'])->name('export.pdf');
 });
 
 // ════════════════════════════════════════════════════════
@@ -100,7 +96,6 @@ Route::prefix('guru')->name('guru.')->middleware(['auth', 'role:guru'])->group(f
     Route::delete('soal/{soal}', [SoalController::class, 'destroy'])->name('soal.destroy');
 
     // ── Paket Ujian ──
-    // Route::resource('paket-ujian', \App\Http\Controllers\Guru\PaketUjianController::class);
     Route::get('paket-ujian', [PaketUjianController::class, 'index'])->name('paket-ujian.index');
     Route::post('paket-ujian', [PaketUjianController::class, 'store'])->name('paket-ujian.store');
     Route::get('paket-ujian/{paket_ujian}/show', [PaketUjianController::class, 'show'])->name('paket-ujian.show');
@@ -114,6 +109,10 @@ Route::prefix('guru')->name('guru.')->middleware(['auth', 'role:guru'])->group(f
     // ── Rekap ──────────────────────────────────────────────
     Route::get('rekap', [GuruRekapController::class, 'index'])->name('rekap.index');
     Route::get('rekap/{paket}', [GuruRekapController::class, 'show'])->name('rekap.show');
+
+    // ── Export ──────────────────────────────────────────
+    Route::get('export/excel/{paket}', [GuruExportController::class, 'excel'])->name('export.excel');
+    Route::get('export/pdf/{paket}',   [GuruExportController::class, 'pdf'])->name('export.pdf');
 });
 
 // ════════════════════════════════════════════════════════

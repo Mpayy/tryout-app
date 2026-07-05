@@ -8,7 +8,8 @@ services:
       context: .
       dockerfile: Dockerfile
 
-      target: final
+      target: development
+      # target: final
 
     container_name: tryout_app
 
@@ -18,15 +19,18 @@ services:
 
     volumes:
       - .:/var/www/html
-      - /var/www/html/vendor
+      # - /var/www/html/vendor
+      - vendor_cache:/var/www/html/vendor
       - app_public:/var/www/html/public
-      - ./storage:/var/www/html/storage
-      - ./bootstrap/cache:/var/www/html/bootstrap/cache
+      # - ./storage:/var/www/html/storage
+      # - ./bootstrap/cache:/var/www/html/bootstrap/cache
 
-    environment:
-      APP_DEBUG: "true"
-      APP_KEY: "${APP_KEY}"
+    # environment:
+    #   APP_DEBUG: "true"
+    #   APP_KEY: "${APP_KEY}"
 
+    env_file:
+      - .env.docker
 
     depends_on:
       mysql:
@@ -49,8 +53,10 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - app_public:/var/www/html/public:ro
-      - ./storage:/var/www/html/storage:ro
+      # - app_public:/var/www/html/public:ro
+      # - ./storage:/var/www/html/storage:ro
+      - .:/var/www/html:ro
+      - app_public:/var/www/html/public/build:ro
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - app
@@ -130,6 +136,9 @@ volumes:
     driver: local
 
   redis_data:
+    driver: local
+
+  vendor_cache:
     driver: local
 
   app_public:

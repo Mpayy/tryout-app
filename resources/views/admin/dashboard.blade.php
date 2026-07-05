@@ -102,7 +102,7 @@
                         @endif
                     </div>
                     <div>
-                        <div class="text-2xl font-bold text-info">{{ $siswaSedangUjian ?? 0 }}</div>
+                        <div class="text-2xl font-bold text-info" id="live-counter">{{ $siswaSedangUjian ?? 0 }}</div>
                         <div class="text-xs text-info/70 font-medium mt-0.5">Siswa Sedang Mengerjakan</div>
                     </div>
                 </div>
@@ -130,6 +130,7 @@
                                     <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-current"></span>
                                 </span>
                                 Live
+                                <span id="last-updated" class="text-xs text-base-content/30 font-normal"></span>
                             </span>
                         @endif
                     </div>
@@ -158,39 +159,57 @@
                                         <th>Progress</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-base-200">
+                                <tbody class="divide-y divide-base-200" id="monitoring-tbody">
                                     @foreach($monitoringUjian as $paket)
                                         @php
                                             $pct = $paket->total_peserta > 0
                                                 ? round(($paket->sudah_submit / $paket->total_peserta) * 100)
                                                 : 0;
                                         @endphp
-                                        <tr class="hover:bg-base-200/20 align-middle">
-                                            <td>
-                                                <div class="text-sm font-bold text-base-content">{{ $paket->nama }}</div>
-                                                <div class="text-xs text-primary font-medium">
-                                                    {{ $paket->mataPelajaran->nama ?? '-' }}</div>
-                                            </td>
-                                            <td class="text-center">
-                                                @if($paket->sedang_mengerjakan > 0)
-                                                    <span
-                                                        class="badge badge-info badge-sm font-bold">{{ $paket->sedang_mengerjakan }}</span>
-                                                @else
-                                                    <span class="text-base-content/25 text-xs">—</span>
-                                                @endif
-                                            </td>
-                                            <td class="text-center text-sm font-bold text-success">{{ $paket->sudah_submit }}
-                                            </td>
-                                            <td class="text-center text-sm text-base-content/60">{{ $paket->total_peserta }}
-                                            </td>
-                                            <td class="min-w-28">
-                                                <div class="flex items-center gap-2">
-                                                    <progress class="progress progress-primary w-full h-1.5" value="{{ $pct }}"
-                                                        max="100"></progress>
-                                                    <span
-                                                        class="text-[10px] font-bold text-base-content/50 w-7 shrink-0">{{ $pct }}%</span>
-                                                </div>
-                                            </td>
+
+                                          {{-- Tambah data-paket-id sebagai identifier unik per baris --}}
+                                        <tr class="hover:bg-base-200/20 align-middle" data-paket-id="{{ $paket->id }}">
+
+                                          {{-- Nama Paket — tidak perlu update --}}
+                                          <td>
+                                            <div class="text-sm font-bold text-base-content">{{ $paket->nama }}</div>
+                                            <div class="text-xs text-primary font-medium">
+                                                {{ $paket->mataPelajaran->nama ?? '-' }}
+                                            </div>
+                                          </td>
+
+                                          {{-- Sedang mengerjakan — diberi data attribute --}}
+                                            <td class="text-center" data-col="sedang">
+                                            @if($paket->sedang_mengerjakan > 0)
+                                                <span class="badge badge-info badge-sm font-bold" id="live-counter-table">
+                                                    {{ $paket->sedang_mengerjakan }}
+                                                </span>
+                                            @else
+                                                <span class="text-base-content/25 text-xs">—</span>
+                                            @endif
+                                        </td>
+
+                                        {{-- Sudah selesai --}}
+                                        <td class="text-center text-sm font-bold text-success" data-col="selesai">
+                                            {{ $paket->sudah_submit }}
+                                        </td>
+
+                                        {{-- Total peserta --}}
+                                        <td class="text-center text-sm text-base-content/60" data-col="total">
+                                            {{ $paket->total_peserta }}
+                                        </td>
+
+                                        {{-- Progress bar --}}
+                                        <td class="min-w-28" data-col="progress">
+                                            <div class="flex items-center gap-2">
+                                                <progress class="progress progress-primary w-full h-1.5"
+                                                    value="{{ $pct }}" max="100"></progress>
+                                                <span class="text-[10px] font-bold text-base-content/50 w-7 shrink-0">
+                                                    {{ $pct }}%
+                                                </span>
+                                            </div>
+                                        </td>
+
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -280,51 +299,10 @@
                     @endif
                 </div>
             </div>
-
-            {{-- Siswa belum profil (1/3) --}}
-            {{-- <div class="card bg-base-100 border border-base-200 shadow-sm">
-                <div class="card-body p-0">
-                    <div class="flex items-center justify-between px-5 py-4 border-b border-base-200">
-                        <div>
-                            <h3 class="text-sm font-bold text-base-content">Profil Belum Lengkap</h3>
-                            <p class="text-xs text-base-content/40 mt-0.5">Siswa tanpa data profil</p>
-                        </div>
-                        @if($siswaBelumLengkap->isNotEmpty())
-                        <span class="badge badge-warning badge-sm font-bold">{{ $siswaBelumLengkap->count() }}</span>
-                        @endif
-                    </div>
-
-                    @if($siswaBelumLengkap->isEmpty())
-                    <div class="flex flex-col items-center justify-center py-12 text-center">
-                        <div class="text-2xl mb-2">✅</div>
-                        <p class="text-sm font-medium text-base-content/50">Semua profil sudah lengkap</p>
-                    </div>
-                    @else
-                    <div class="divide-y divide-base-200 max-h-72 overflow-y-auto">
-                        @foreach($siswaBelumLengkap as $siswa)
-                        <div class="flex items-center gap-3 px-5 py-3 hover:bg-base-200/30 transition-colors">
-                            <div class="avatar placeholder shrink-0">
-                                <div class="bg-warning/20 text-warning rounded-full w-8 text-xs font-bold uppercase">
-                                    {{ substr($siswa->name, 0, 2) }}
-                                </div>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="text-sm font-bold text-base-content truncate">{{ $siswa->name }}</div>
-                                <div class="text-xs text-base-content/40 truncate">{{ $siswa->email }}</div>
-                            </div>
-                            <a href="{{ route('admin.siswa.index') }}"
-                                class="btn btn-xs btn-ghost text-warning font-semibold shrink-0">Edit</a>
-                        </div>
-                        @endforeach
-                    </div>
-                    @endif
-                </div>
-            </div> --}}
         </div>
 
     </div>
 
-    @push('scripts')
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
         <script>
             const chartEl = document.getElementById('chartPartisipasi');
@@ -376,6 +354,82 @@
                     }
                 });
             }
+
+            (function () {
+                const INTERVAL = 10_000; // 10 detik
+
+                function updateMonitoring() {
+                    fetch('{{ route("admin.monitoring.data") }}')
+                        .then(r => r.json())
+                        .then(data => {
+
+                            // const paketIdsApi = data.monitoring.map(p => String(p.id));
+                            // const paketIdsDom = Array.from(
+                            //     document.querySelectorAll('tr[data-paket-id]')
+                            // ).map(r => r.dataset.paketId);
+
+                            // // Kalau ada paket baru yang belum ada di tabel, reload
+                            // const adaPaketBaru = paketIdsApi.some(id => !paketIdsDom.includes(id));
+                            // if (adaPaketBaru) window.location.reload();
+
+                            // 1. Update counter besar di stat card
+                            const counter = document.getElementById('live-counter');
+                            if (counter) counter.textContent = data.siswa_sedang_ujian;
+
+                            // 2. Update timestamp
+                            const ts = document.getElementById('last-updated');
+                            if (ts) ts.textContent = '· ' + data.updated_at;
+
+                            // 3. Update setiap baris tabel berdasarkan paket_id
+                            data.monitoring.forEach(function (paket) {
+                                // Cari baris yang paket_id-nya cocok
+                                const row = document.querySelector(
+                                    `tr[data-paket-id="${paket.id}"]`
+                                );
+                                if (!row) return; // baris tidak ada di DOM, skip
+
+                                const sedang   = paket.sedang_mengerjakan;
+                                const selesai  = paket.sudah_submit;
+                                const total    = paket.total_peserta;
+                                const pct      = total > 0 ? Math.round((selesai / total) * 100) : 0;
+
+                                // Update kolom "Sedang"
+                                const colSedang = row.querySelector('[data-col="sedang"]');
+                                if (colSedang) {
+                                    colSedang.innerHTML = sedang > 0
+                                        ? `<span class="badge badge-info badge-sm font-bold">${sedang}</span>`
+                                        : `<span class="text-base-content/25 text-xs">—</span>`;
+                                }
+
+                                // Update kolom "Selesai"
+                                const colSelesai = row.querySelector('[data-col="selesai"]');
+                                if (colSelesai) colSelesai.textContent = selesai;
+
+                                // Update kolom "Total"
+                                const colTotal = row.querySelector('[data-col="total"]');
+                                if (colTotal) colTotal.textContent = total;
+
+                                // Update kolom "Progress"
+                                const colProgress = row.querySelector('[data-col="progress"]');
+                                if (colProgress) {
+                                    colProgress.innerHTML = `
+                                        <div class="flex items-center gap-2">
+                                            <progress class="progress progress-primary w-full h-1.5"
+                                                value="${pct}" max="100"></progress>
+                                            <span class="text-[10px] font-bold text-base-content/50 w-7 shrink-0">
+                                                ${pct}%
+                                            </span>
+                                        </div>`;
+                                }
+                            });
+
+                        })
+                        .catch(() => {}); // diam jika gagal
+                    }
+
+                    // Jalankan setiap 10 detik
+                    setInterval(updateMonitoring, INTERVAL);
+
+                })();
         </script>
-    @endpush
 </x-app-layout>

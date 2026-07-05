@@ -84,7 +84,12 @@ class PaketUjianController extends Controller
         Cache::forget(CacheKey::guruDraftPaket($guruId));
         Cache::forget(CacheKey::rekapPaket($paketUjian->id));
         Cache::forget("rekap_belum_ikut_{$paketUjian->id}");
-        Cache::forget(CacheKey::ujianTersediaKelas($paketUjian->kelas_id, $tanggalAwal));
+        // Cache::forget(CacheKey::ujianTersediaKelas($paketUjian->kelas_id, $tanggalAwal));
+
+        $paketUjian->load('kelas');
+        foreach ($paketUjian->kelas as $kelas) {
+            Cache::forget(CacheKey::ujianTersediaKelas($kelas->id, $tanggalAwal));
+        }
 
         return redirect()->route('guru.paket-ujian.index')->with('success', 'Konfigurasi paket ujian berhasil diperbarui.');
     }
@@ -111,7 +116,12 @@ class PaketUjianController extends Controller
         Cache::forget(CacheKey::guruHasilTerbaru($guruId));
         Cache::forget(CacheKey::rekapPaket($paketUjian->id));
         Cache::forget("rekap_belum_ikut_{$paketUjian->id}");
-        Cache::forget(CacheKey::ujianTersediaKelas($paketUjian->kelas_id, $tanggalAwal));
+        // Cache::forget(CacheKey::ujianTersediaKelas($paketUjian->kelas_id, $tanggalAwal));
+
+        $paketUjian->load('kelas');
+        foreach ($paketUjian->kelas as $kelas) {
+            Cache::forget(CacheKey::ujianTersediaKelas($kelas->id, $tanggalAwal));
+        }
 
         return redirect()->route('guru.paket-ujian.index')->with('success', 'Paket ujian berhasil dihapus.');
     }

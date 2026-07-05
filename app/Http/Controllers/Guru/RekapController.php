@@ -151,7 +151,7 @@ class RekapController extends Controller
             );
         }
 
-        return view('admin.rekap.show', compact(
+        return view('guru.rekap.show', compact(
             'paket',
             'ranking',
             'statistik',

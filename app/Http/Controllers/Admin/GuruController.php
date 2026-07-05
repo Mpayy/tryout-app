@@ -10,6 +10,7 @@ use App\Services\GuruService;
 use App\Models\MataPelajaran;
 use App\Support\CacheKey;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 class GuruController extends Controller
 {
@@ -67,6 +68,10 @@ class GuruController extends Controller
 
     public function destroy(User $user)
     {
+        if ($user->profileGuru->foto && Storage::disk('public')->exists($user->profileGuru->foto)) {
+            Storage::disk('public')->delete($user->profileGuru->foto);
+        }
+
         $user->delete();
 
         Cache::forget(CacheKey::STAT_TOTAL_GURU);

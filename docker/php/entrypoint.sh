@@ -30,7 +30,11 @@ chmod -R 775 \
 echo "✅ Permissions fixed."
 
 echo "🔗 Creating storage symlink..."
-php artisan storage:link --force 2>/dev/null || true
+# php artisan storage:link --force 2>/dev/null || true
+if [ "$APP_ENV" = "local" ]; then
+    echo "🧹 Development mode — clearing cache..."
+    php artisan optimize:clear 2>/dev/null || true
+fi
 echo "✅ Storage link created."
 
 # Jalankan PHP-FPM (command asli dari CMD Dockerfile)

@@ -45,7 +45,7 @@ class AdminDashboardController extends Controller
                 ->where('tanggal_mulai', '<=', now())
                 ->where('tanggal_selesai', '>=', now())
                 ->count(),
-            
+
             'siswaSedangUjian' => SesiUjian::where('status', 'berlangsung')
                 ->count(),
 
@@ -67,30 +67,30 @@ class AdminDashboardController extends Controller
                 CacheKey::DASHBOARD_UJIAN_TERBARU,
                 CacheKey::TTL_MEDIUM,
                 fn() => PaketUjian::with('mataPelajaran')
-                ->whereHas('sesiUjian', fn($q) =>
-                $q->whereIn('status', ['selesai', 'timeout']))
-                ->withCount([
-                    'sesiUjian as jumlah_peserta' => fn($q) =>
-                    $q->whereIn('status', ['selesai', 'timeout']),
-                ])
-                ->withAvg(
-                    ['sesiUjian as rata_nilai' => fn($q) =>
-                    $q->whereIn('status', ['selesai', 'timeout'])],
-                    'nilai'
-                )
-                ->withMax(
-                    ['sesiUjian as nilai_tertinggi' => fn($q) =>
-                    $q->whereIn('status', ['selesai', 'timeout'])],
-                    'nilai'
-                )
-                ->withMin(
-                    ['sesiUjian as nilai_terendah' => fn($q) =>
-                    $q->whereIn('status', ['selesai', 'timeout'])],
-                    'nilai'
-                )
-                ->orderByDesc('tanggal_selesai')
-                ->limit(5)
-                ->get()
+                    ->whereHas('sesiUjian', fn($q) =>
+                    $q->whereIn('status', ['selesai', 'timeout']))
+                    ->withCount([
+                        'sesiUjian as jumlah_peserta' => fn($q) =>
+                        $q->whereIn('status', ['selesai', 'timeout']),
+                    ])
+                    ->withAvg(
+                        ['sesiUjian as rata_nilai' => fn($q) =>
+                        $q->whereIn('status', ['selesai', 'timeout'])],
+                        'nilai'
+                    )
+                    ->withMax(
+                        ['sesiUjian as nilai_tertinggi' => fn($q) =>
+                        $q->whereIn('status', ['selesai', 'timeout'])],
+                        'nilai'
+                    )
+                    ->withMin(
+                        ['sesiUjian as nilai_terendah' => fn($q) =>
+                        $q->whereIn('status', ['selesai', 'timeout'])],
+                        'nilai'
+                    )
+                    ->orderByDesc('tanggal_selesai')
+                    ->limit(5)
+                    ->get()
             ),
 
             'chartData' => $this->rememberWithLock(
@@ -125,5 +125,29 @@ class AdminDashboardController extends Controller
         }
 
         return compact('labels', 'data');
+    }
+
+    // Tambahkan method baru di AdminDashboardController.php
+    public function monitoringData()
+    {
+        $monitoring = PaketUjian::where('status', 'aktif')
+            ->where('tanggal_mulai', '<=', now())
+            ->where('tanggal_selesai', '>=', now())
+            ->with('mataPelajaran')
+            ->withCount([
+                'sesiUjian as sedang_mengerjakan' => fn($q) =>
+                $q->where('status', 'berlangsung'),
+                'sesiUjian as sudah_submit' => fn($q) =>
+                $q->whereIn('status', ['selesai', 'timeout']),
+                'sesiUjian as total_peserta',
+            ])
+            ->orderByDesc('sedang_mengerjakan')
+            ->get();
+
+        return response()->json([
+            'siswa_sedang_ujian' => SesiUjian::where('status', 'berlangsung')->count(),
+            'monitoring'         => $monitoring,
+            'updated_at'         => now()->format('H:i:s'),
+        ]);
     }
 }
