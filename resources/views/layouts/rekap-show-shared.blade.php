@@ -15,16 +15,31 @@
             <p class="text-sm text-base-content/50 mt-0.5 truncate max-w-md">{{ $paket->nama }}</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-            {{-- Tombol Export (placeholder — hubungkan ke route export jika sudah ada) --}}
-            {{-- <button class="btn btn-ghost bg-base-200 hover:bg-base-300 btn-sm gap-2 font-medium"
-                onclick="window.print()" title="Cetak / Export PDF">
+            {{-- Ganti komentar tombol Cetak dengan ini --}}
+            <a href="{{ isset($isAdmin) && $isAdmin
+                ? route('admin.export.pdf', $paket)
+                : route('guru.export.pdf', $paket) }}"
+                class="btn btn-ghost bg-base-200 hover:bg-base-300 btn-sm gap-2 font-medium"
+                target="_blank">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                     stroke-width="2" stroke="currentColor" class="size-4">
                     <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" />
+                        d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
                 </svg>
-                Cetak
-            </button> --}}
+                PDF
+            </a>
+
+            <a href="{{ isset($isAdmin) && $isAdmin
+                ? route('admin.export.excel', $paket)
+                : route('guru.export.excel', $paket) }}"
+                class="btn btn-ghost bg-base-200 hover:bg-base-300 btn-sm gap-2 font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke-width="2" stroke="currentColor" class="size-4">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                </svg>
+                Excel
+            </a>
             <a href="{{ isset($isAdmin) && $isAdmin ? route('admin.rekap.index') : route('guru.rekap.index') }}"
                 class="btn btn-ghost bg-base-200 hover:bg-base-300 btn-sm gap-2 font-medium">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"

@@ -36,8 +36,8 @@
             @endphp
 
             <div class="card bg-base-100 border border-base-200 shadow-sm hover:shadow-md hover:border-primary/20
-                                                transition-all duration-200 flex flex-col
-                                                {{ $sudahSelesai ? 'opacity-80' : '' }}">
+                                                    transition-all duration-200 flex flex-col
+                                                    {{ $sudahSelesai ? 'opacity-80' : '' }}">
                 <div class="card-body p-5 flex flex-col gap-0">
 
                     {{-- Baris atas: icon + badge status --}}

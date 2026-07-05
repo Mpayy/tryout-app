@@ -312,7 +312,7 @@
                                                 {{ $paket->mataPelajaran->nama ?? '-' }}
                                             </div>
                                             <div class="text-[10px] text-base-content/40 mt-1">
-                                                {{ \Carbon\Carbon::parse($paket->tanggal_mulai)->translatedFormat('d M Y, H:i') }}
+                                                {{ \Carbon\Carbon::parse($paket->tanggal_mulai)->translatedFormat('d M Y') }}
                                             </div>
                                         </div>
                                         <div class="shrink-0 text-right">

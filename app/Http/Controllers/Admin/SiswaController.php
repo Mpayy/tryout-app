@@ -10,6 +10,7 @@ use App\Services\SiswaService;
 use App\Support\CacheKey;
 use Illuminate\Support\Facades\Cache;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Storage;
 
 class SiswaController extends Controller
 {
@@ -65,6 +66,10 @@ class SiswaController extends Controller
 
     public function destroy(User $user)
     {
+        if ($user->profileSiswa->foto && Storage::disk('public')->exists($user->profileSiswa->foto)) {
+            Storage::disk('public')->delete($user->profileSiswa->foto);
+        }
+
         $user->delete();
 
         Cache::forget(CacheKey::STAT_TOTAL_SISWA);

@@ -200,11 +200,11 @@
         async function loadSoal(nomor) {
             // Loading state
             document.getElementById('soal-container').innerHTML = `
-                                                        <div class="card bg-base-100 border border-base-200 shadow-sm">
-                                                            <div class="card-body flex items-center justify-center py-24">
-                                                                <span class="loading loading-spinner loading-lg text-primary"></span>
-                                                            </div>
-                                                        </div>`;
+                    <div class="card bg-base-100 border border-base-200 shadow-sm">
+                        <div class="card-body flex items-center justify-center py-24">
+                            <span class="loading loading-spinner loading-lg text-primary"></span>
+                        </div>
+                    </div>`;
 
             try {
                 const res = await fetch(`/siswa/ujian/${TOKEN}/soal/${nomor}`);
@@ -218,42 +218,42 @@
 
                 // ─── Bangun HTML soal ───────────────────────────────────
                 let html = `
-                                                        <div class="card bg-base-100 border border-base-200 shadow-sm">
-                                                            <div class="card-body p-5 lg:p-7">
+                    <div class="card bg-base-100 border border-base-200 shadow-sm">
+                        <div class="card-body p-5 lg:p-7">
 
-                                                                {{-- Header soal: nomor + tombol ragu --}}
-                                                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-base-200">
-                                                                    <div>
-                                                                        <span class="text-xs font-bold text-base-content/40 uppercase tracking-wider">Soal</span>
-                                                                        <h2 class="text-lg font-bold text-base-content leading-tight">
-                                                                            ${nomor}
-                                                                            <span class="text-sm text-base-content/40 font-medium">/ ${TOTAL_SOAL}</span>
-                                                                        </h2>
-                                                                    </div>
-                                                                    <button class="btn btn-sm ${btnRaguClass} gap-2 self-start sm:self-auto"
-                                                                        id="btn-ragu" onclick="toggleRagu(${data.soal.id})">
-                                                                        {{-- Icon flag --}}
-                                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                                                            stroke-width="2" stroke="currentColor" class="size-4">
-                                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                                d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
-                                                                        </svg>
-                                                                        Ragu-ragu
-                                                                    </button>
-                                                                </div>
+                            {{-- Header soal: nomor + tombol ragu --}}
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-base-200">
+                                <div>
+                                    <span class="text-xs font-bold text-base-content/40 uppercase tracking-wider">Soal</span>
+                                    <h2 class="text-lg font-bold text-base-content leading-tight">
+                                        ${nomor}
+                                        <span class="text-sm text-base-content/40 font-medium">/ ${TOTAL_SOAL}</span>
+                                    </h2>
+                                </div>
+                                <button class="btn btn-sm ${btnRaguClass} gap-2 self-start sm:self-auto"
+                                    id="btn-ragu" onclick="toggleRagu(${data.soal.id})">
+                                    {{-- Icon flag --}}
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="2" stroke="currentColor" class="size-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
+                                    </svg>
+                                    Ragu-ragu
+                                </button>
+                            </div>
 
-                                                                {{-- Konten soal --}}
-                                                                <div class="mb-6">
-                                                                    <p class="text-base leading-relaxed text-base-content">
-                                                                        ${data.soal.konten}
-                                                                    </p>
-                                                                    ${data.soal.gambar
+                            {{-- Konten soal --}}
+                            <div class="mb-6">
+                                <p class="text-base leading-relaxed text-base-content">
+                                    ${data.soal.konten}
+                                </p>
+                                ${data.soal.gambar
                         ? `<img src="${data.soal.gambar}" class="rounded-xl border border-base-200 shadow-sm max-h-72 object-contain mt-4">`
                         : ''}
-                                                                </div>
+                            </div>
 
-                                                                {{-- Pilihan jawaban --}}
-                                                                <div class="flex flex-col gap-2.5" id="pilihan-container">`;
+                            {{-- Pilihan jawaban --}}
+                            <div class="flex flex-col gap-2.5" id="pilihan-container">`;
 
                 data.pilihan.forEach((p, index) => {
                     const isActive = data.jawaban && data.jawaban.pilihan_id === p.id;
@@ -263,53 +263,53 @@
                         : 'border-base-200 hover:border-primary/40 hover:bg-base-200/50';
 
                     html += `
-                                                            <div class="flex items-start gap-3 p-4 border-2 rounded-xl cursor-pointer
-                                                                        transition-all duration-150 ${activeClass} pilihan-item group"
-                                                                 onclick="pilihJawaban(${data.soal.id}, ${p.id}, this)">
+                            <div class="flex items-start gap-3 p-4 border-2 rounded-xl cursor-pointer
+                                transition-all duration-150 ${activeClass} pilihan-item group"
+                                onclick="pilihJawaban(${data.soal.id}, ${p.id}, this)">
 
-                                                                {{-- Label abjad --}}
-                                                                <div class="w-7 h-7 shrink-0 rounded-lg bg-primary/10 text-primary
-                                                                            flex items-center justify-center font-bold text-sm mt-0.5
-                                                                            group-hover:bg-primary group-hover:text-primary-content transition-colors
-                                                                            ${isActive ? '!bg-primary !text-primary-content' : ''}">
-                                                                    ${abjad}
-                                                                </div>
+                                {{-- Label abjad --}}
+                                <div class="w-7 h-7 shrink-0 rounded-lg bg-primary/10 text-primary
+                                    flex items-center justify-center font-bold text-sm mt-0.5
+                                    group-hover:bg-primary group-hover:text-primary-content transition-colors
+                                    ${isActive ? '!bg-primary !text-primary-content' : ''}">
+                                    ${abjad}
+                                </div>
 
-                                                                {{-- Teks opsi --}}
-                                                                <div class="text-sm font-medium text-base-content leading-relaxed pt-1">
-                                                                    ${p.konten}
-                                                                </div>
-                                                            </div>`;
+                                {{-- Teks opsi --}}
+                                <div class="text-sm font-medium text-base-content leading-relaxed pt-1">
+                                    ${p.konten}
+                                </div>
+                            </div>`;
                 });
 
                 html += `
-                                                                </div>
+                            </div>
 
-                                                                {{-- Navigasi bawah --}}
-                                                                <div class="flex justify-between items-center mt-6 pt-5 border-t border-base-200">
-                                                                    <button class="btn btn-ghost bg-base-200 hover:bg-base-300 btn-sm gap-2 font-medium"
-                                                                        onclick="navigasi(${nomor - 1})" ${nomor === 1 ? 'disabled' : ''}>
-                                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                                                            stroke-width="2.5" stroke="currentColor" class="size-4">
-                                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
-                                                                        </svg>
-                                                                        Sebelumnya
-                                                                    </button>
-                                                                    <span class="text-xs text-base-content/40 font-medium hidden sm:block">
-                                                                        ${nomor} dari ${TOTAL_SOAL}
-                                                                    </span>
-                                                                    <button class="btn btn-primary btn-sm gap-2 font-medium"
-                                                                        onclick="navigasi(${nomor + 1})" ${nomor === TOTAL_SOAL ? 'disabled' : ''}>
-                                                                        Selanjutnya
-                                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                                                            stroke-width="2.5" stroke="currentColor" class="size-4">
-                                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                                                                        </svg>
-                                                                    </button>
-                                                                </div>
+                            {{-- Navigasi bawah --}}
+                            <div class="flex justify-between items-center mt-6 pt-5 border-t border-base-200">
+                                <button class="btn btn-ghost bg-base-200 hover:bg-base-300 btn-sm gap-2 font-medium"
+                                    onclick="navigasi(${nomor - 1})" ${nomor === 1 ? 'disabled' : ''}>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="2.5" stroke="currentColor" class="size-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                                    </svg>
+                                    Sebelumnya
+                                </button>
+                                <span class="text-xs text-base-content/40 font-medium hidden sm:block">
+                                    ${nomor} dari ${TOTAL_SOAL}
+                                </span>
+                                <button class="btn btn-primary btn-sm gap-2 font-medium"
+                                    onclick="navigasi(${nomor + 1})" ${nomor === TOTAL_SOAL ? 'disabled' : ''}>
+                                    Selanjutnya
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="2.5" stroke="currentColor" class="size-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                    </svg>
+                                </button>
+                            </div>
 
-                                                            </div>
-                                                        </div>`;
+                        </div>
+                    </div>`;
                 // ─── End HTML ────────────────────────────────────────────
 
                 document.getElementById('soal-container').innerHTML = html;
@@ -326,14 +326,14 @@
 
             } catch (err) {
                 document.getElementById('soal-container').innerHTML = `
-                                                            <div class="alert alert-error shadow-sm">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                                                                    stroke="currentColor" class="size-5 shrink-0">
-                                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                                        d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
-                                                                </svg>
-                                                                Gagal memuat soal. Periksa koneksi internet dan <strong>refresh halaman</strong>.
-                                                            </div>`;
+                    <div class="alert alert-error shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="size-5 shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+                        </svg>
+                        Gagal memuat soal. Periksa koneksi internet dan <strong>refresh halaman</strong>.
+                    </div>`;
             }
         }
 
@@ -386,12 +386,12 @@
 
             // Rebuild ikon flag agar tetap muncul setelah className diganti
             btn.innerHTML = `
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                                            stroke-width="2" stroke="currentColor" class="size-4">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
-                                                        </svg>
-                                                        Ragu-ragu`;
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="2" stroke="currentColor" class="size-4">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
+                    </svg>
+                    Ragu-ragu`;
 
             const navBtn = document.querySelector(`.soal-nav-btn[data-nomor="${soalSekarang}"]`);
             const isDijawab = navBtn && navBtn.dataset.dijawab === 'true';
@@ -487,20 +487,12 @@
         const MAKS_PELANGGARAN = 3;
         let lastPelanggaranTime = 0;
 
-        // Flag penting: true selagi browser menampilkan popup izin layar,
-        // supaya event 'blur' yang muncul akibat popup itu TIDAK dihitung
-        // sebagai pelanggaran "pindah tab".
+
         let isRequestingPermission = false;
 
-        // Flag tambahan: true setelah status 'blocked' diterima, untuk
-        // mengunci semua interaksi lain selagi menunggu redirect selesai.
+
         let sedangDiblokir = false;
 
-        // ─────────────────────────────────────────────
-        // TOAST NON-BLOCKING
-        // PERBAIKAN: pengganti alert() yang dulunya menghentikan timer
-        // karena alert() itu blocking dan menahan event loop browser.
-        // ─────────────────────────────────────────────
         function tampilkanToast(pesan, jenis = 'warning') {
             const Toast = Swal.mixin({
                 toast: true,
@@ -546,8 +538,6 @@
 
                 const data = await res.json();
 
-                // PERBAIKAN [Critical #2]: selalu sinkronkan counter lokal
-                // dengan angka resmi dari server, bukan percaya hitungan client.
                 if (typeof data.jumlah_pelanggaran === 'number') {
                     jumlahPelanggaran = data.jumlah_pelanggaran;
                 }
@@ -555,8 +545,6 @@
                 if (data.status === 'blocked') {
                     sedangDiblokir = true;
 
-                    // PERBAIKAN [Major #6]: kunci interaksi dulu sebelum redirect,
-                    // supaya tidak ada jendela waktu untuk navigasi manual.
                     document.body.style.pointerEvents = 'none';
                     document.body.style.opacity = '0.6';
                     Swal.fire({
@@ -583,8 +571,7 @@
                 }
 
             } catch (err) {
-                // PERBAIKAN [Major #5]: rollback counter lokal jika request gagal,
-                // supaya tidak terus naik padahal server tidak tahu apa-apa.
+
                 jumlahPelanggaran--;
                 console.error('Gagal mencatat pelanggaran, counter di-rollback:', err);
             }
@@ -592,10 +579,6 @@
 
         // ─────────────────────────────────────────────
         // 2. PROTEKSI PINDAH TAB & MINIMIZE
-        // PERBAIKAN [Critical #1]: diaktifkan kembali (sebelumnya di-comment,
-        // yang berarti fitur anti-curang utama benar-benar mati).
-        // Dijaga oleh isRequestingPermission agar popup izin layar
-        // tidak ikut terhitung sebagai "pindah tab".
         // ─────────────────────────────────────────────
         window.addEventListener('blur', () => {
             if (isRequestingPermission) return; // abaikan blur akibat popup izin browser
@@ -615,9 +598,6 @@
 
         // ─────────────────────────────────────────────
         // 3. PROTEKSI SPLIT SCREEN (RESIZE WINDOW)
-        // PERBAIKAN [Minor #8]: threshold dinaikkan 70% → 60%, dan ditambah
-        // syarat innerWidth < 800px agar laptop kecil / tablet tidak
-        // false-positive ter-deteksi sebagai split screen.
         // ─────────────────────────────────────────────
         let resizeTimeout;
         function cekUkuranSplitScreen() {
@@ -634,9 +614,6 @@
 
         // ─────────────────────────────────────────────
         // 4. PROTEKSI DUAL MONITOR (HARDWARE)
-        // PERBAIKAN [Minor #7]: guard HTTPS, karena getScreenDetails() hanya
-        // berjalan di secure context. Tanpa guard, di localhost (HTTP biasa)
-        // fungsi ini gagal diam-diam tanpa pesan yang jelas ke developer.
         // ─────────────────────────────────────────────
         async function inisialisasiMultiLayar() {
             if (!('getScreenDetails' in window)) return; // browser tidak mendukung
