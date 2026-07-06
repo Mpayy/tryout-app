@@ -23,7 +23,7 @@ class SoalController extends Controller
     public function index()
     {
         $guru = Auth::user();
-        $soals = Soal::where('guru_id', $guru->id)->with('mataPelajaran')->paginate(5);
+        $soals = Soal::where('guru_id', $guru->id)->with('mataPelajaran', 'pilihanJawaban', 'jawabanBenar')->paginate(5);
         return view('guru.soal.index', compact('soals'));
     }
 

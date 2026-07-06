@@ -39,6 +39,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
     // Dashboard
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/monitoring-data', [AdminDashboardController::class, 'monitoringData'])->name('monitoring.data');
 
     // ── Manajemen Guru ────────────────────────────────────
     Route::get('guru', [GuruController::class, 'index'])->name('guru.index');
@@ -73,9 +74,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('rekap', [AdminRekapController::class, 'index'])->name('rekap.index');
     Route::get('rekap/{paket}', [AdminRekapController::class, 'show'])->name('rekap.show');
 
-    // ── Monitoring──
-    Route::get('/monitoring-data', [AdminDashboardController::class, 'monitoringData'])->name('monitoring.data');
-
     // ── Export ──────────────────────────────────────────
     Route::get('export/excel/{paket}', [AdminExportController::class, 'excel'])->name('export.excel');
     Route::get('export/pdf/{paket}',   [AdminExportController::class, 'pdf'])->name('export.pdf');
@@ -87,6 +85,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 Route::prefix('guru')->name('guru.')->middleware(['auth', 'role:guru'])->group(function () {
 
     Route::get('/dashboard', [GuruDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/monitoring-data', [GuruDashboardController::class, 'monitoringData'])->name('monitoring.data');
 
     // ── Bank Soal ────────────────────────────────────────
     Route::get('soal', [SoalController::class, 'index'])->name('soal.index');
@@ -124,12 +123,12 @@ Route::prefix('siswa')->name('siswa.')->middleware(['auth', 'role:siswa'])->grou
 
     // ── Ujian ────
     Route::get('ujian', [UjianController::class, 'index'])->name('ujian.index');
-    Route::post('ujian/{paket}/mulai', [UjianController::class, 'mulai'])->name('ujian.mulai');
+    Route::post('ujian/{paket}/mulai', [UjianController::class, 'mulai'])->name('ujian.mulai')->middleware('throttle:ujian');
     Route::get('ujian/{token}', [UjianController::class, 'show'])->name('ujian.show');
     Route::get('ujian/{token}/soal/{nomor}', [UjianController::class, 'soal'])->name('ujian.soal');
-    Route::post('ujian/{token}/jawab', [UjianController::class, 'jawab'])->name('ujian.jawab');
-    Route::post('ujian/{token}/ragu', [UjianController::class, 'tandaiRagu'])->name('ujian.ragu');
-    Route::post('ujian/{token}/submit', [UjianController::class, 'submit'])->name('ujian.submit');
-    Route::post('ujian/{token}/pelanggaran', [UjianController::class, 'catatPelanggaran'])->name('ujian.pelanggaran');
+    Route::post('ujian/{token}/jawab', [UjianController::class, 'jawab'])->name('ujian.jawab')->middleware('throttle:ujian');
+    Route::post('ujian/{token}/ragu', [UjianController::class, 'tandaiRagu'])->name('ujian.ragu')->middleware('throttle:ujian');
+    Route::post('ujian/{token}/submit', [UjianController::class, 'submit'])->name('ujian.submit')->middleware('throttle:ujian');
+    Route::post('ujian/{token}/pelanggaran', [UjianController::class, 'catatPelanggaran'])->name('ujian.pelanggaran')->middleware('throttle:ujian');
     Route::get('hasil/{token}', [UjianController::class, 'hasil'])->name('ujian.hasil');
 });
