@@ -98,4 +98,32 @@ class GuruDashboardController extends Controller
             ),
         ]);
     }
+    public function monitoringData()
+    {
+        $guruId = Auth::id();
+
+        $monitoring = PaketUjian::where('guru_id', $guruId)
+            ->where('status', 'aktif')
+            ->where('tanggal_mulai', '<=', now())
+            ->where('tanggal_selesai', '>=', now())
+            ->with(['mataPelajaran', 'kelas'])
+            ->withCount([
+                'sesiUjian as total_peserta',
+                'sesiUjian as sedang_mengerjakan' => fn($q) =>
+                $q->where('status', 'berlangsung'),
+                'sesiUjian as sudah_selesai' => fn($q) =>
+                $q->whereIn('status', ['selesai', 'timeout']),
+                'soal as jumlah_soal',
+            ])
+            ->orderBy('tanggal_selesai')
+            ->get();
+
+        return response()->json([
+            'siswa_sedang_ujian' => SesiUjian::whereHas('paketUjian', fn($q) => $q->where('guru_id', $guruId))
+                ->where('status', 'berlangsung')
+                ->count(),
+            'monitoring'         => $monitoring,
+            'updated_at'         => now()->format('H:i:s'),
+        ]);
+    }
 }

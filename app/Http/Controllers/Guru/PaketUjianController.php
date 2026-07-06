@@ -134,7 +134,7 @@ class PaketUjianController extends Controller
         }
 
         $paketUjian->load(['soal' => function ($query) {
-            $query->with(['mataPelajaran', 'pilihanJawaban'])->orderBy('paket_ujian_soal.nomor_urut', 'asc');
+            $query->with(['mataPelajaran', 'pilihanJawaban', 'jawabanBenar'])->orderBy('paket_ujian_soal.nomor_urut', 'asc');
         }]);
 
         $soalDiPaketId = $paketUjian->soal->pluck('id')->toArray();
@@ -142,7 +142,7 @@ class PaketUjianController extends Controller
         $bankSoal = Soal::where('guru_id', $guruId)
             ->where('mata_pelajaran_id', $paketUjian->mata_pelajaran_id)
             ->whereNotIn('id', $soalDiPaketId)
-            ->with('pilihanJawaban')
+            ->with(['pilihanJawaban', 'jawabanBenar'])
             ->get();
 
         return view('guru.paket-ujian.show', compact('paketUjian', 'bankSoal'));

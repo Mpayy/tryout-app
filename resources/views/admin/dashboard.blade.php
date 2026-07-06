@@ -47,20 +47,11 @@
             @endphp
 
             @foreach($stats as $s)
-                <div class="card bg-base-100 border border-base-200 shadow-sm">
-                    <div class="card-body p-5 flex flex-row items-center gap-4">
-                        <div class="p-3 rounded-xl {{ $s['color'] }} shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="size-6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="{{ $s['icon'] }}" />
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="text-2xl font-bold text-base-content">{{ number_format($s['value']) }}</div>
-                            <div class="text-xs text-base-content/50 font-medium mt-0.5">{{ $s['label'] }}</div>
-                        </div>
-                    </div>
-                </div>
+                <x-stat-card 
+                    title="{{ $s['label'] }}" 
+                    value="{{ $s['value'] }}" 
+                    iconClass="{{ $s['color'] }}" 
+                    icon="{{ $s['icon'] }}" />
             @endforeach
         </div>
 
@@ -68,45 +59,30 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
             {{-- Ujian aktif hari ini --}}
-            <div class="card bg-success/10 border border-success/20 shadow-sm">
-                <div class="card-body p-5 flex flex-row items-center gap-4">
-                    <div class="p-3 bg-success/20 text-success rounded-xl shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="size-6">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="text-2xl font-bold text-success">{{ $ujianAktifHariIni }}</div>
-                        <div class="text-xs text-success/70 font-medium mt-0.5">Ujian Aktif Sekarang</div>
-                    </div>
-                </div>
-            </div>
+            <x-stat-card 
+                title="Ujian Aktif Sekarang" 
+                value="{{ $ujianAktifHariIni }}" 
+                class="bg-success/10 border-success/20"
+                iconClass="bg-success/20 text-success"
+                textClass="text-success"
+                labelClass="text-success/70"
+                icon="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
 
             {{-- Siswa sedang mengerjakan --}}
-            <div class="card bg-info/10 border border-info/20 shadow-sm">
-                <div class="card-body p-5 flex flex-row items-center gap-4">
-                    <div class="p-3 bg-info/20 text-info rounded-xl shrink-0 relative">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="size-6">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-                        </svg>
-                        @if($siswaSedangUjian > 0)
-                            <span class="absolute -top-1 -right-1 flex h-3 w-3">
-                                <span
-                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-info opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-3 w-3 bg-info"></span>
-                            </span>
-                        @endif
-                    </div>
-                    <div>
-                        <div class="text-2xl font-bold text-info" id="live-counter">{{ $siswaSedangUjian ?? 0 }}</div>
-                        <div class="text-xs text-info/70 font-medium mt-0.5">Siswa Sedang Mengerjakan</div>
-                    </div>
-                </div>
-            </div>
+            <x-stat-card 
+                title="Siswa Sedang Mengerjakan" 
+                value="{{ $siswaSedangUjian ?? 0 }}" 
+                valueId="live-counter"
+                class="bg-info/10 border-info/20"
+                iconClass="bg-info/20 text-info"
+                textClass="text-info"
+                labelClass="text-info/70"
+                icon="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z">
+                <span id="live-indicator-card" class="absolute -top-1 -right-1 flex h-3 w-3 {{ $siswaSedangUjian > 0 ? '' : 'hidden' }}">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-info opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-info"></span>
+                </span>
+            </x-stat-card>
         </div>
 
         {{-- ═══════════════════════════════════════════
@@ -122,31 +98,18 @@
                             <h3 class="text-sm font-bold text-base-content">Monitoring Ujian Berlangsung</h3>
                             <p class="text-xs text-base-content/40 mt-0.5">Paket ujian yang aktif saat ini</p>
                         </div>
-                        @if($siswaSedangUjian > 0)
-                            <span class="badge badge-success badge-sm gap-1.5 font-semibold">
-                                <span class="relative flex h-1.5 w-1.5">
-                                    <span
-                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-current"></span>
-                                </span>
-                                Live
-                                <span id="last-updated" class="text-xs text-base-content/30 font-normal"></span>
+                        <span id="live-indicator-table" class="badge badge-success badge-sm gap-1.5 font-semibold {{ $siswaSedangUjian > 0 ? '' : 'hidden' }}">
+                            <span class="relative flex h-1.5 w-1.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-current"></span>
                             </span>
-                        @endif
+                            Live
+                            <span id="last-updated" class="text-xs text-base-content/30 font-normal"></span>
+                        </span>
                     </div>
 
                     @if($monitoringUjian->isEmpty())
-                        <div class="flex flex-col items-center justify-center py-12 text-center">
-                            <div
-                                class="w-12 h-12 bg-base-200 rounded-full flex items-center justify-center mb-3 text-base-content/30">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                    stroke="currentColor" class="size-6">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                </svg>
-                            </div>
-                            <p class="text-sm font-medium text-base-content/50">Tidak ada ujian aktif saat ini</p>
-                        </div>
+                        <x-empty-state message="Tidak ada ujian aktif saat ini" icon="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                     @else
                         <div class="overflow-x-auto">
                             <table class="table table-sm w-full">
@@ -251,7 +214,7 @@
                     </div>
 
                     @if($ujianTerbaru->isEmpty())
-                        <div class="py-12 text-center text-sm text-base-content/40">Belum ada data hasil ujian.</div>
+                        <x-empty-state message="Belum ada data hasil ujian." />
                     @else
                         <div class="overflow-x-auto">
                             <table class="table table-sm w-full">
@@ -363,18 +326,30 @@
                         .then(r => r.json())
                         .then(data => {
 
-                            // const paketIdsApi = data.monitoring.map(p => String(p.id));
-                            // const paketIdsDom = Array.from(
-                            //     document.querySelectorAll('tr[data-paket-id]')
-                            // ).map(r => r.dataset.paketId);
+                            const paketIdsApi = data.monitoring.map(p => String(p.id));
+                            const domRows = document.querySelectorAll('tr[data-paket-id]');
+                            const paketIdsDom = Array.from(domRows).map(r => r.dataset.paketId);
 
-                            // // Kalau ada paket baru yang belum ada di tabel, reload
-                            // const adaPaketBaru = paketIdsApi.some(id => !paketIdsDom.includes(id));
-                            // if (adaPaketBaru) window.location.reload();
+                            // Kalau ada perbedaan paket aktif (tambah baru atau ada yang selesai), refresh halaman 1x
+                            if (paketIdsApi.length !== domRows.length || paketIdsApi.some(id => !paketIdsDom.includes(id))) {
+                                window.location.reload();
+                                return;
+                            }
 
                             // 1. Update counter besar di stat card
                             const counter = document.getElementById('live-counter');
                             if (counter) counter.textContent = data.siswa_sedang_ujian;
+
+                            const indicatorCard = document.getElementById('live-indicator-card');
+                            const indicatorTable = document.getElementById('live-indicator-table');
+                            
+                            if (data.siswa_sedang_ujian > 0) {
+                                if (indicatorCard) indicatorCard.classList.remove('hidden');
+                                if (indicatorTable) indicatorTable.classList.remove('hidden');
+                            } else {
+                                if (indicatorCard) indicatorCard.classList.add('hidden');
+                                if (indicatorTable) indicatorTable.classList.add('hidden');
+                            }
 
                             // 2. Update timestamp
                             const ts = document.getElementById('last-updated');
