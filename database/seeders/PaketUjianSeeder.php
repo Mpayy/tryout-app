@@ -2,16 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\PaketUjian;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\PaketUjian;
 use Carbon\Carbon;
 
 class PaketUjianSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         PaketUjian::create([
